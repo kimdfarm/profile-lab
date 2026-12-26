@@ -1,0 +1,17 @@
+{
+  "subject": "A stylized, somewhat abstract character with a closed eye and a tilted head, resembling a stylized anime or cartoon figure.",
+  "lineart_features": [
+    "The character has a rounded head with a slightly elongated face.",
+    "The eye is closed and drawn with a distinctive, angular shape.",
+    "The hair is depicted as a messy, layered arrangement with thick, flowing lines.",
+    "The character wears a mask-like structure covering the lower half of the face.",
+    "The lineart is generally loose and sketchy, with varying line weights and a slightly imperfect execution, suggesting a hand-drawn style."
+  ],
+  "suggested_palette": {
+    "coloring_style": "Soft, pastel colors with a slight glow effect.",
+    "palette": "Lavender (#E6E6FA), Pale Peach (#FFDAB9), Light Gray (#D3D3D3), Cream (#F5F5DC)"
+  },
+  "coloring_style": "Soft, pastel colors with a slight glow effect.",
+  "t2i_prompt_en": "Anime character, closed eye, tilted head, mask, pastel colors, soft glow, dreamy, detailed lineart, trending on artstation",
+  "negative_prompt_en": "sharp lines, photorealistic, dark, gritty, low quality, blurry, watermark"
+}
