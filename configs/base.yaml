@@ -3,4 +3,12 @@ captioner:
   type: "ollama"
   model: "gemma3:4b"
   temperature: 0.2
+generator:
+  enabled: true
+  base_model: "runwayml/stable-diffusion-v1-5"
+  controlnet_model: "lllyasviel/control_v11p_sd15_lineart"
+  steps: 20
+  guidance_scale: 7.0
+  controlnet_scale: 0.85
+  seed: 42
 output_dir: "runs"

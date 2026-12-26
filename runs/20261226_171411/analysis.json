@@ -1,0 +1,18 @@
+{
+  "subject": "A stylized, slightly abstract character with a closed eye and a tilted head, resembling a young person or a stylized animal.",
+  "lineart_features": [
+    "The character has a rounded head with a prominent, stylized eye closed.",
+    "The hair is depicted as a messy, layered shape extending upwards and slightly to the side.",
+    "The face is simplified with a defined chin and a small, implied mouth.",
+    "The lineart is loose and somewhat uneven, with visible sketch marks and varying line thicknesses, suggesting a hand-drawn style.",
+    "The character is viewed from a slightly angled, head-and-shoulders perspective."
+  ],
+  "suggested_palette": {
+    "primary": "Deep Teal (#008080)",
+    "secondary": "Pale Lavender (#E6E6FA)",
+    "accent": "Warm Beige (#F5F5DC)"
+  },
+  "coloring_style": "Soft, painterly coloring with blended gradients and subtle shading to add depth and dimension.  Emphasis on a dreamy, slightly melancholic mood.",
+  "t2i_prompt_en": "Stylized character, closed eye, tilted head, messy hair, painterly style, soft lighting, deep teal, pale lavender, warm beige, dreamy, melancholic, detailed lineart, trending on artstation.",
+  "negative_prompt_en": "photorealistic, sharp focus, overly detailed, harsh lighting, bright colors, cartoonish, low quality, blurry"
+}
