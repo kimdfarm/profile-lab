@@ -1,43 +1,40 @@
 from pathlib import Path
 import ollama
-from profile_lab.schemas import LineartAnalysis
+from pydantic import BaseModel, Field
 
 
-def _supports_vision(model: str) -> bool:
-    info = ollama.show(model)
-    caps = getattr(info, "capabilities", None) or info.get("capabilities", [])
-    return "vision" in caps
-
-
-def run_ollama_caption(image_path: str, model: str, temperature: float = 0.2) -> LineartAnalysis:
-    path = Path(image_path)
-    if not path.exists():
-        raise FileNotFoundError(f"이미지 없음: {image_path}")
-
-    if not _supports_vision(model):
-        raise ValueError(
-            f"모델 '{model}'은 이미지(vision) 입력을 지원하지 않습니다. "
-            "멀티모달 모델을 지정하거나 캡션 단계를 별도 태그기/외부 결과로 분리하세요."
-        )
-
-    system_prompt = (
-        "Analyze the attached uncolored black-and-white line art character image. "
-        "Describe only what is visible, then suggest a clean color palette and "
-        "an English prompt suitable for ControlNet Lineart / Img2Img."
+class StrictLineartFacts(BaseModel):
+    framing: str = Field(description="bust | portrait | half_body | full_body | uncertain")
+    hair_style: str = Field(description="확실한 머리 길이/형태, 불확실하면 uncertain")
+    expression: str = Field(description="표정, 불확실하면 uncertain")
+    visible_items: list[str] = Field(
+        default_factory=list,
+        description="선화에 명확히 보이는 소품/의상 요소만 (추측 금지)",
     )
-    user_prompt = (
-        "이 선화 캐릭터를 분석해서 JSON 형식으로 답해줘. "
-        "설명 필드(subject, lineart_features, coloring_style)는 한국어로, "
-        "suggested_palette 값과 t2i_prompt_en, negative_prompt_en은 영어로 작성해줘."
+    uncertain_areas: list[str] = Field(
+        default_factory=list,
+        description="흐리거나 잘려서 판별 불가한 부위",
     )
 
+
+def extract_strict_facts(image_path: str, model: str = "gemma3:4b") -> StrictLineartFacts:
+    prompt = (
+        "You are a strict line-art auditor. List ONLY what is visibly drawn in the black-and-white line art. "
+        "Do NOT guess colors, lighting, backgrounds, lore, or hidden accessories. "
+        "If a detail is unclear or cut off, put 'uncertain' or add the area to uncertain_areas."
+    )
     resp = ollama.chat(
         model=model,
         messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt, "images": [str(path)]},
+            {
+                "role": "user",
+                "content": prompt,
+                "images": [str(Path(image_path))],
+            }
         ],
-        format=LineartAnalysis.model_json_schema(),
-        options={"temperature": temperature},
+        format=StrictLineartFacts.model_json_schema(),
+        options={"temperature": 0.0},
     )
-    return LineartAnalysis.model_validate_json(resp["message"]["content"])
+    facts = StrictLineartFacts.model_validate_json(resp["message"]["content"])
+    facts.visible_items = [x.strip() for x in facts.visible_items if x.strip()][:8]
+    return facts
