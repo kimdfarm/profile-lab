@@ -1,0 +1,16 @@
+{
+  "subject": "귀여운 스타일의 애니메이션 캐릭터. 큰 눈과 작은 입, 그리고 얼굴 위로 내려오는 독특한 머리카락 가닥이 특징인 치비(Chibi) 스타일의 캐릭터입니다.",
+  "lineart_features": [
+    "단순하고 깔끔한 검은색 선화",
+    "일정한 굵기의 선",
+    "세밀한 묘사보다는 형태의 특징을 강조한 스타일",
+    "2D 애니메이션 스타일의 기본 가이드라인"
+  ],
+  "suggested_palette": {
+    "primary_colors": "Soft Pastel Blue, Creamy White",
+    "accent_colors": "Pale Pink, Muted Gold"
+  },
+  "coloring_style": "부드러운 파스텔 톤의 셀 채색(Cell Shading) 또는 수채화 느낌의 은은한 그라데이션이 가미된 플랫 컬러 스타일을 추천합니다.",
+  "t2i_prompt_en": "A cute chibi anime character, large expressive eyes, small mouth, unique hairstyle with a long strand falling over the face, soft pastel colors, flat cell shading, high quality, masterpiece, clean lines, minimalist aesthetic, 2D anime style, white background.",
+  "negative_prompt_en": "realistic, 3d, blurry, messy lines, distorted face, extra limbs, low resolution, grainy, complex background, gradient shading, photorealistic, sketch."
+}

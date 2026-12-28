@@ -1,0 +1,15 @@
+{
+  "run_id": "20261228_133012_sd15_controlnet",
+  "config_path": "configs\\base.yaml",
+  "input_image": "data\\original\\155132139.png",
+  "caption_model": "gemma4:12b",
+  "temperature": 0.3,
+  "generator_enabled": true,
+  "generator_type": "sd15_controlnet",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "controlnet_model": "lllyasviel/control_v11p_sd15_lineart",
+  "seed": 42,
+  "elapsed_caption_sec": 372.74,
+  "elapsed_gen_sec": 284.89,
+  "elapsed_total_sec": 657.63
+}

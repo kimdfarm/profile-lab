@@ -1,7 +1,0 @@
-{
-  "run_id": "20261226_171411",
-  "input_image": "data/original/155132139.png",
-  "model": "gemma3:4b",
-  "temperature": 0.2,
-  "elapsed_sec": 649.52
-}

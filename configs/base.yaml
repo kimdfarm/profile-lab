@@ -1,10 +1,11 @@
 input_image: "data/original/155132139.png"
 captioner:
   type: "ollama"
-  model: "gemma3:4b"
-  temperature: 0.2
+  model: "gemma4:12b"
+  temperature: 0.3
 generator:
   enabled: true
+  type: "sd15_controlnet"
   base_model: "runwayml/stable-diffusion-v1-5"
   controlnet_model: "lllyasviel/control_v11p_sd15_lineart"
   steps: 20

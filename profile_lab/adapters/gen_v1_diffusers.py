@@ -1,8 +1,8 @@
-from pathlib import Path
 import json
+from pathlib import Path
 import torch
 from PIL import Image
-from diffusers import StableDiffusionControlNetPipeline, ControlNetModel, UniPCMultistepScheduler
+from diffusers import ControlNetModel, StableDiffusionControlNetPipeline, UniPCMultistepScheduler
 
 
 def run_diffusers_colorize(
@@ -40,7 +40,6 @@ def run_diffusers_colorize(
         pipe.enable_attention_slicing()
 
     generator = torch.Generator(device=device).manual_seed(seed)
-
     result = pipe(
         prompt=prompt,
         negative_prompt=negative_prompt,

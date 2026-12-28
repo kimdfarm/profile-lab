@@ -12,7 +12,15 @@ class LineartAnalysis(BaseModel):
 
 class RunManifest(BaseModel):
     run_id: str
+    config_path: str
     input_image: str
-    model: str
+    caption_model: str
     temperature: float
-    elapsed_sec: float
+    generator_enabled: bool
+    generator_type: str | None = None
+    base_model: str | None = None
+    controlnet_model: str | None = None
+    seed: int | None = None
+    elapsed_caption_sec: float
+    elapsed_gen_sec: float | None = None
+    elapsed_total_sec: float

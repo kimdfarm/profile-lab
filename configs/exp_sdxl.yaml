@@ -1,0 +1,15 @@
+input_image: "data/inputs/char_01.png"
+captioner:
+  type: "ollama"
+  model: "gemma3:4b"
+  temperature: 0.2
+generator:
+  enabled: true
+  type: "sdxl_controlnet"
+  base_model: "stabilityai/stable-diffusion-xl-base-1.0"
+  controlnet_model: "diffusers/controlnet-canny-sdxl-1.0"
+  steps: 25
+  guidance_scale: 6.5
+  controlnet_scale: 0.8
+  seed: 42
+output_dir: "runs"
